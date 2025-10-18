@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="container" id="container">
+  <!-- หน้า 1 -->
+  <div id="page1">
+    <h2>กรุณาใส่ชื่อผู้เล่น</h2>
+    <input type="text" id="playerName" placeholder="ชื่อของคุณ">
+    <br><br>
+    <button onclick="startGame()">เริ่มเกม</button>
+  </div>
+
+  <!-- หน้ากติกา -->
+  <div id="rulesPage" class="hidden">
+    <h2>📜 กติกาเกม</h2>
+    <ol style="text-align:left; display:inline-block;">
+      <li>ผู้เล่น จะมีคะแนนติดตัวแต่แรก <b>20 คะแนน</b></li>
+      <li> “<b>เพลงกำลังเล่น</b>” เพียง 30 วินาที<br>
+      และเมื่อหมดเวลา 30 วินาที จะมีเวลาถอยหลัง 5 วินาทีในการเลือกคำตอบ</li>
+      <li>มีทั้งหมด 10 เพลง</li>
+      <li>ตอบถูก (ไม่ใช้คำใบ้) = +3 คะแนน<br>
+      ตอบถูก (ใช้คำใบ้ 1 ครั้ง) = +2 คะแนน<br>
+      ตอบถูก (ใช้คำใบ้ 2 ครั้ง) = +1 คะแนน<br>
+      ตอบผิด/ไม่ตอบ = -3 คะแนน</li>
+      <li>มีคำใบ้ให้ 2 ครั้ง แต่จะเสียครั้งละ 1 คะแนน</li>
+      <li>ผู้เล่นที่มีคะแนนเหลือเยอะที่สุดคือผู้ชนะ WIN! 🏆</li>
+    </ol>
+    <br>
+    <button onclick="goToGame()">ถัดไป ▶</button>
+  </div>
+
+  <!-- หน้าเล่นเกม -->
+  <div id="gamePage" class="hidden">
+    <h1>🎵 Music Quiz 🎵</h1>
+
+    <div id="statusBar">
+      <span id="displayPlayer"></span> | 
+      <span id="displayScore"></span> |
+      <span id="timer"></span>
+    </div>
+
+    <h2 id="songTitle"></h2>
+    <p id="songStatus"></p>
+
+    <div id="choices"></div>
+
+    <p id="hintText"></p>
+    <button id="hintBtn1" onclick="useHint(1)">คำใบ้ 1</button>
+    <button id="hintBtn2" onclick="useHint(2)">คำใบ้ 2</button>
+
+    <br><br>
+    <button id="nextBtn" class="hidden" onclick="nextSong()">ถัดไป</button>
+  </div>
+
+  <!-- หน้าแสดงผลคะแนน -->
+  <div id="resultPage" class="hidden">
+    <h2>🎉 จบเกมแล้ว 🎉</h2>
+    <p id="finalScore"></p>
+    <button onclick="location.reload()">เริ่มใหม่</button>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
